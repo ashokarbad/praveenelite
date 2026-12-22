@@ -15,8 +15,26 @@ const partials = () => ({
   },
 })
 
+// '/' on the real domain, '/praveenelite/' on the GitHub Pages preview. The deploy workflow sets it.
+const base = process.env.BASE_PATH || '/'
+
+// Vite adds the base to images, styles and scripts, but not to links between pages.
+// Any address other than the real domain's is a preview, so it is also kept out of search results.
+const subfolder = () => ({
+  name: 'subfolder',
+  transformIndexHtml: {
+    order: 'post',
+    handler: (html) => {
+      if (base === '/') return html
+      html = html.replace(/(<a\b[^>]*?\shref=")\/(?!\/)/g, `$1${base}`)
+      return html.includes('name="robots"') ? html : html.replace('</head>', '<meta name="robots" content="noindex">\n</head>')
+    },
+  },
+})
+
 export default defineConfig({
-  plugins: [partials()],
+  base,
+  plugins: [partials(), subfolder()],
   build: {
     rollupOptions: {
       input: {

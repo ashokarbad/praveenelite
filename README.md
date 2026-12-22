@@ -14,3 +14,4 @@ A redesign of pravinelitefit.com. The live site is not touched by anything here.
 - `404.html`: the "page not found" page. The web host must be set to use it
 - `partials/share.html`, `public/img/share.jpg`: the picture and text shown when a link is shared
 - `public/sitemap.xml`: add new pages here
+- `.github/workflows/pages.yml`: builds the site and puts it on GitHub Pages on every push to `main`. In the repository, Settings > Pages > Source must be "GitHub Actions". It reads the address from that page too, so links work under `/praveenelite/` now and on pravinelitefit.com later. Under `/praveenelite/` the pages ask search engines not to list them
