@@ -62,6 +62,7 @@ form.addEventListener('submit', (e) => {
   done.querySelector('[data-cx-again]').href = link
   const mail = done.querySelector('[data-cx-mail]')
   mail.href = `${mail.href.split('?')[0]}?subject=${encodeURIComponent(value('subject') || 'Training enquiry')}&body=${encodeURIComponent(text)}`
+  window.goatcounter?.count?.({ path: `whatsapp ${location.pathname} contact form`, title: 'WhatsApp: contact form', event: true })
   open(link, '_blank', 'noopener')
   form.hidden = true
   form.style.display = 'none'

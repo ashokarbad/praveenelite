@@ -1,4 +1,4 @@
-// One place to change the number that every WhatsApp button and the form use.
+// One place to change the number that every WhatsApp button and the contact form use.
 const WHATSAPP = '919175200391'
 const wa = (text) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`
 
@@ -40,22 +40,6 @@ const setDock = () => dock.classList.toggle('on', scrollY > dockFrom() && !formS
 addEventListener('scroll', setDock, { passive: true })
 if (contact) new IntersectionObserver(([e]) => { formSeen = e.isIntersecting; setDock() }).observe(contact)
 setDock()
-
-const form = document.getElementById('form')
-form?.addEventListener('submit', (e) => {
-  e.preventDefault()
-  let bad
-  for (const f of [form.elements.name, form.elements.msg]) {
-    const empty = !f.value.trim()
-    f.setAttribute('aria-invalid', empty)
-    document.getElementById(`${f.id}-e`).hidden = !empty
-    if (empty) bad ??= f
-  }
-  if (bad) return bad.focus()
-  const v = (n) => form.elements[n].value.trim()
-  track('contact form')
-  open(wa(`Hi Pravin, I'm ${v('name')}.\nWhere: ${v('where')}\nGoal: ${v('msg')}`), '_blank', 'noopener')
-})
 
 const root = document.documentElement
 

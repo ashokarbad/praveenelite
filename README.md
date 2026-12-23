@@ -10,7 +10,7 @@ A redesign of pravinelitefit.com. The live site is not touched by anything here.
 - `partials/`: shared header and footer
 - `content.js`: qualifications, city and areas, prices, Google reviews, sample week, coaching video, extra questions and the visitor-count code. Names listed in its `samples` hold made-up details: they carry a "Sample" tag on the preview and are left out of builds for the real domain, including a plain `npm run build`. `sections.js` turns it all into HTML
 - `public/sample/`: placeholder certificate and video. Delete once the real ones are in
-- `contact-design/`: review page for the new contact section, not linked and kept out of search. The section itself is `partials/contact.html`, `src/contact.css`, `src/contact.js` and `src/rings.js` (the 3D rings). Delete the page once the section is in use
+- `partials/contact.html`, `src/contact.css`, `src/contact.js`, `src/rings.js`: the contact section. The form writes a WhatsApp message, and the 3D rings line up as it is filled in
 - `privacy/`: update it if the web host, the form or the tracking changes
 - `src/barbell.js`: the 3D barbell and its scroll keyframes (`K`)
 - `src/main.js`: menu, form and WhatsApp links. Change the number at the top, and in the plain links in `partials/` and the pages

@@ -184,21 +184,6 @@ blockquote{margin-top:24px;font-size:clamp(1.12rem,1.5vw,1.35rem);line-height:1.
 @supports(interpolate-size:allow-keywords){.mo .faq{interpolate-size:allow-keywords}.mo .faq details::details-content{height:0;overflow:clip;transition:height .35s var(--ease),content-visibility .35s allow-discrete}.mo .faq details[open]::details-content{height:auto}}
 .faq p{padding-bottom:26px;color:var(--soft)}
 
-/* The plate rolls in along the top edge of the footer: one turn covers one circumference. */
-#contact{position:relative;overflow:hidden}
-#contact .split{position:relative}
-#contact p{margin-top:20px}
-.roller{--d:min(27vw,390px);position:absolute;left:var(--gut);bottom:0;width:var(--d);height:var(--d)}
-.mo .roller{--q:calc(1 - var(--p,0));transform:translateX(calc(var(--q)*var(--d)*-1.6)) rotate(calc(var(--q)*-183deg));will-change:transform}
-form{display:grid;gap:8px}
-label{font-weight:600;margin-top:14px}
-label:first-child{margin-top:0}
-input,select,textarea{width:100%;min-height:54px;padding:14px 16px;border:1px solid #58636a;border-radius:4px;background:#1f2529;color:#fff;font:400 1.06rem/1.4 "Archivo Variable",Arial,sans-serif}
-textarea{resize:vertical}
-[aria-invalid=true]{border-color:#ff9d94}
-#contact .err{margin:0;color:#ffb3ac}
-form .btn{margin-top:18px;justify-self:start}
-
 .foot{background:var(--night);color:#eef1f2;border-top:1px solid #30383d}
 .foot .logo{width:min(260px,70vw);height:80px}
 .foot-in{display:flex;flex-wrap:wrap;gap:28px 64px;padding-block:52px;align-items:flex-start}
@@ -323,8 +308,6 @@ form .btn{margin-top:18px;justify-self:start}
   .formats a:not(.on) img{transform:none}
   .formats img{filter:none}
   .formats a{border-radius:26px}
-  #contact .split{padding-bottom:calc(58vw + 40px)}
-  .roller{--d:58vw}
   .health,.results article,.split,.rows article,.rows article:nth-child(even),.trio{grid-template-columns:1fr}
   .rows article:nth-child(even) .wipe{order:0}
   .grid{grid-template-columns:1fr 1fr;gap:36px 14px}
@@ -346,7 +329,6 @@ form .btn{margin-top:18px;justify-self:start}
   .mo .film img{inset:20px 0 52px;height:calc(100% - 72px)}
   .mo .film .near img{height:calc(100% - 16px);padding:0 18%}
   .film figcaption{bottom:14px}
-  form .btn{width:100%}
   .foot .logo{width:min(260px,70vw);height:80px}
 .foot-in{flex-direction:column;gap:20px;padding-bottom:110px}
   .foot p{margin-left:0}
