@@ -9,16 +9,6 @@ new IntersectionObserver(([e], io) => {
   if (e.isIntersecting) { cx.classList.add('in'); io.disconnect() }
 }, { threshold: 0.12 }).observe(cx)
 
-// Light that follows the pointer: over the background, the panel's edge and the button.
-const lit = (node, x, y) => node.addEventListener('pointermove', (e) => {
-  const r = node.getBoundingClientRect()
-  node.style.setProperty(x, `${e.clientX - r.left}px`)
-  node.style.setProperty(y, `${e.clientY - r.top}px`)
-}, { passive: true })
-lit(cx, '--x', '--y')
-lit(cx.querySelector('.cx-panel'), '--px', '--py')
-for (const b of cx.querySelectorAll('.cx-go')) lit(b, '--bx', '--by')
-
 const value = (n) => el[n].value.trim()
 const checks = {
   name: () => !!value('name'),

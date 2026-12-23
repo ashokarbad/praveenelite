@@ -1,5 +1,4 @@
-<section class="cx" id="contact" aria-labelledby="cx-title">
-  <div class="cx-light" aria-hidden="true"></div>
+<section class="cx lit" id="contact" aria-labelledby="cx-title">
   <div class="cx-scene" aria-hidden="true"><canvas></canvas></div>
   <div class="cx-in">
     <h2 id="cx-title"><span class="cx-line"><span>Let’s build</span></span> <span class="cx-line"><span>your <br>strongest</span></span> <span class="cx-line"><span>self.</span></span></h2>
@@ -14,7 +13,7 @@
     </address>
     </div>
 
-    <div class="cx-panel">
+    <div class="cx-panel glass">
       <form id="cx-form" novalidate>
         <div class="cx-field"><input id="cx-name" name="name" autocomplete="name" placeholder=" " required aria-describedby="cx-name-e"><label for="cx-name">Full name</label><i></i><p class="cx-err" id="cx-name-e" hidden>Add your name so Pravin knows who is writing.</p></div>
         <div class="cx-pair">
@@ -29,14 +28,14 @@
           <label><input type="radio" name="subject" value="Something else"><span>Something else</span></label>
         </fieldset>
         <div class="cx-field"><textarea id="cx-msg" name="message" rows="3" placeholder=" " required aria-describedby="cx-msg-e"></textarea><label for="cx-msg">Your message</label><i></i><p class="cx-err" id="cx-msg-e" hidden>Write a line about what you want to achieve.</p></div>
-        <button class="cx-go" type="submit"><span class="cx-go-text">Start a conversation</span><span class="cx-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19 19 5M8 5h11v11"/></svg><svg viewBox="0 0 24 24"><path d="M5 19 19 5M8 5h11v11"/></svg></span></button>
+        <button class="go" type="submit">Start a conversation</button>
         <p class="cx-note">This opens WhatsApp with your message written. Nothing is sent until you press send there.</p>
       </form>
       <div class="cx-done" id="cx-done" tabindex="-1" hidden>
         <h3>Your message is ready, <span data-cx-first></span></h3>
         <p>Press send in WhatsApp and it goes straight to Pravin.</p>
         <blockquote data-cx-preview></blockquote>
-        <a class="cx-go" data-cx-again href="https://wa.me/919175200391" target="_blank" rel="noopener"><span class="cx-go-text">Open WhatsApp</span><span class="cx-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19 19 5M8 5h11v11"/></svg><svg viewBox="0 0 24 24"><path d="M5 19 19 5M8 5h11v11"/></svg></span></a>
+        <a class="go" data-cx-again href="https://wa.me/919175200391" target="_blank" rel="noopener">Open WhatsApp</a>
         <div class="cx-else"><a data-cx-mail href="mailto:Pravinelitefitness@gmail.com">Send it by email</a><button type="button" data-cx-edit>Edit message</button></div>
       </div>
     </div>

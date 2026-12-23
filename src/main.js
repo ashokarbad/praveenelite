@@ -41,9 +41,47 @@ addEventListener('scroll', setDock, { passive: true })
 if (contact) new IntersectionObserver(([e]) => { formSeen = e.isIntersecting; setDock() }).observe(contact)
 setDock()
 
+// Light follows the pointer: across a section's background, along a glass edge and over a big button.
+addEventListener('pointermove', (e) => {
+  for (const [match, x, y] of [['.lit', '--x', '--y'], ['.glass', '--px', '--py'], ['.go', '--bx', '--by']]) {
+    const el = e.target.closest?.(match)
+    if (!el) continue
+    const r = el.getBoundingClientRect()
+    el.style.setProperty(x, `${e.clientX - r.left}px`)
+    el.style.setProperty(y, `${e.clientY - r.top}px`)
+  }
+}, { passive: true })
+
 const root = document.documentElement
 
 if (root.classList.contains('mo')) {
+  // Headings rise word by word out of a mask, and glass cards follow, as they scroll in.
+  const seen = new IntersectionObserver((all) => all.forEach((e) => {
+    if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target) }
+  }), { rootMargin: '0px 0px -8%' })
+  for (const h of document.querySelectorAll('.lit:not(.cx) :is(h1, h2)')) {
+    let i = 0
+    const split = (node) => {
+      for (const n of [...node.childNodes]) {
+        if (n.nodeType === 1) { if (!n.matches('.tag, .nb')) split(n); continue }
+        n.replaceWith(...n.textContent.split(/(\s+)/).map((w) => {
+          if (!w.trim()) return w
+          const mask = document.createElement('span')
+          mask.className = 'word'
+          mask.style.setProperty('--i', i++)
+          mask.append(Object.assign(document.createElement('span'), { textContent: w }))
+          return mask
+        }))
+      }
+    }
+    split(h)
+    seen.observe(h)
+  }
+  for (const card of document.querySelectorAll('.certs li, .prices li, .google li, .faq details, .week, .day > div, .trio > div, .also, .areas, .reel')) {
+    card.classList.add('up')
+    card.style.setProperty('--i', [...card.parentElement.children].indexOf(card) % 4)
+    seen.observe(card)
+  }
   for (const q of document.querySelectorAll('[data-words]')) {
     const words = q.textContent.trim().split(/\s+/)
     q.style.setProperty('--n', words.length)
