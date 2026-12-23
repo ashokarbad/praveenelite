@@ -87,13 +87,14 @@ ul{list-style:none;padding:0}
 
 /* ---- Shared look: lit sections, glass, big headings, big buttons. The hero and the 3D scroll do not use it. ---- */
 /* The glows sit away from the top and bottom, so one section runs into the next without a seam. */
-.lit{--x:84%;--y:50%;position:relative;isolation:isolate;background:radial-gradient(56% 48% at 90% 50%,#212a2e,transparent),radial-gradient(40% 30% at 2% 66%,#161d12,transparent),#0b0e10}
+.lit{--light:560px;--dots:400px;--x:84%;--y:50%;position:relative;isolation:isolate;background:radial-gradient(56% 48% at 90% 50%,#212a2e,transparent),radial-gradient(40% 30% at 2% 66%,#161d12,transparent),#0b0e10}
 .lit:nth-of-type(even){--x:14%;background:radial-gradient(56% 48% at 8% 50%,#1f282c,transparent),radial-gradient(40% 30% at 98% 66%,#161d12,transparent),#0b0e10}
 main:not(:has(.load)){background:#0b0e10}
+.lit:has(>.end,>.top){--light:320px;--dots:280px}
 .lit::before,.lit::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
-.lit::before{background:radial-gradient(560px min(560px,50%) at var(--x) var(--y),rgb(181 221 44/.1),transparent 70%)}
+.lit::before{background:radial-gradient(var(--light) var(--light) at var(--x) var(--y),rgb(181 221 44/.1),transparent 70%)}
 /* A lattice of dots that only shows where the light falls. */
-.lit::after{background:radial-gradient(circle at 1px 1px,rgb(223 233 214/.5) 1px,transparent 1.4px) 0 0/28px 28px;-webkit-mask:radial-gradient(400px min(400px,50%) at var(--x) var(--y),#000,transparent 72%);mask:radial-gradient(400px min(400px,50%) at var(--x) var(--y),#000,transparent 72%)}
+.lit::after{background:radial-gradient(circle at 1px 1px,rgb(223 233 214/.5) 1px,transparent 1.4px) 0 0/28px 28px;-webkit-mask:radial-gradient(var(--dots) var(--dots) at var(--x) var(--y),#000,transparent 72%);mask:radial-gradient(var(--dots) var(--dots) at var(--x) var(--y),#000,transparent 72%)}
 .lit :is(h1,h2){text-transform:uppercase;font-weight:780;letter-spacing:-.05em;line-height:.94}
 .lit h2{font-size:clamp(2.1rem,5.4vw,5.8rem)}
 .lit .split>h2{font-size:clamp(2.1rem,4.7vw,5rem)}
@@ -295,7 +296,7 @@ blockquote{margin-top:24px;font-size:clamp(1.12rem,1.5vw,1.35rem);line-height:1.
 .day .meals div{display:grid;grid-template-columns:6.5em 1fr}
 .clip{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(32px,7vw,120px);align-items:center}
 .reel{padding:12px}
-.clip video{display:block;width:auto;height:auto;max-width:min(100%,44vw);max-height:80vh;border-radius:18px;background:#000}
+.clip video{display:block;width:auto;height:auto;max-width:44vw;max-height:80vh;border-radius:18px;background:#000}
 .clip p{margin-top:20px;font-size:1.2rem}
 #areas,#reviews,#questions{scroll-margin-top:110px}
 .legal{max-width:760px;padding-bottom:clamp(84px,11vw,176px)}
