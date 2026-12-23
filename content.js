@@ -3,16 +3,16 @@
 export default {
   // Sections still showing made-up details. Each gets a "Sample" tag on the page,
   // and is left out completely when the site is built for its own domain (pravinelitefit.com).
-  samples: ['qualifications', 'areas', 'prices', 'reviews', 'sampleWeek', 'video', 'faq'],
+  samples: ['qualifications', 'prices', 'reviews', 'sampleWeek', 'video', 'faq'],
 
   // image is a photo of the certificate, in public/img. It is optional, and so is year
   qualifications: [
     { name: 'Sample certificate one', issuer: 'Name of the issuer', year: 'Year', image: '/sample/certificate.webp' },
     { name: 'Sample certificate two', issuer: 'Name of the issuer', year: 'Year', image: '/sample/certificate.webp' },
   ],
-  // Also tells Google where Pravin works, once it is real
-  city: 'Your City',
-  areas: ['Area One', 'Area Two', 'Area Three'],
+  // Also tells Google where Pravin works
+  city: 'Pune',
+  areas: [], // neighbourhoods Pravin visits for home training, for example ['Area one', 'Area two']
   prices: [
     { plan: '45-day challenge', from: '₹0,000', note: '1:1 training sessions, nutrition sessions and daily follow-ups.' },
     { plan: '90-day challenge', from: '₹0,000', note: '1:1 training sessions, nutrition sessions and daily follow-ups.' },
