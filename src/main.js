@@ -2,11 +2,16 @@
 const WHATSAPP = '919175200391'
 const wa = (text) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`
 
+// Counts WhatsApp taps by page. Does nothing unless content.js has a GoatCounter code.
+const track = (what) =>
+  window.goatcounter?.count?.({ path: `whatsapp ${location.pathname} ${what}`, title: `WhatsApp: ${what}`, event: true })
+
 for (const a of document.querySelectorAll('[data-wa]')) {
   const topic = a.dataset.wa
   a.href = wa(topic ? `Hi Pravin, I'd like to know more about ${topic}.` : `Hi Pravin, I'd like to book a consultation.`)
   a.target = '_blank'
   a.rel = 'noopener'
+  a.addEventListener('click', () => track(topic || 'booking'))
 }
 
 for (const a of document.querySelectorAll('.bar nav a, .sheet a'))
@@ -48,6 +53,7 @@ form?.addEventListener('submit', (e) => {
   }
   if (bad) return bad.focus()
   const v = (n) => form.elements[n].value.trim()
+  track('contact form')
   open(wa(`Hi Pravin, I'm ${v('name')}.\nWhere: ${v('where')}\nGoal: ${v('msg')}`), '_blank', 'noopener')
 })
 

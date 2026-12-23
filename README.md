@@ -8,6 +8,8 @@ A redesign of pravinelitefit.com. The live site is not touched by anything here.
 
 - `index.html`, `services-personal-training/`, `transformations-fitness-journey/`: the pages, at the same addresses as the live site
 - `partials/`: shared header and footer
+- `content.js`: qualifications, city and areas, prices, Google reviews link, sample week, coaching video, extra questions and the visitor-count code. Empty ones are left out of the site. `sections.js` turns them into HTML
+- `privacy/`: update it if the web host, the form or the tracking changes
 - `src/barbell.js`: the 3D barbell and its scroll keyframes (`K`)
 - `src/main.js`: menu, form and WhatsApp links. Change the number at the top, and in the plain links in `partials/` and the pages
 - `public/img/still-*.webp`: stills of the barbell (re-capture them if plate colours change), shown when a visitor prefers reduced motion, saves data or has no WebGL

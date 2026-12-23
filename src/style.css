@@ -22,7 +22,7 @@ ul{list-style:none;padding:0}
 .night :focus-visible{outline-color:#fff}
 .wrap{padding-inline:var(--gut);max-width:1560px;margin-inline:auto}
 .sec{padding-block:clamp(84px,11vw,176px)}
-.skip{position:fixed;left:12px;top:-80px;z-index:50;background:var(--ink);color:#fff;padding:12px 18px}
+.skip{position:fixed;left:12px;top:-80px;z-index:50;background:var(--ink);color:var(--chalk);padding:12px 18px}
 .skip:focus{top:12px}
 
 /* Width is set as a variation here: the build turns font + font-stretch:106% into an invalid rule. */
@@ -246,6 +246,44 @@ form .btn{margin-top:18px;justify-self:start}
 .sec>h2+p{margin-top:16px;color:var(--soft)}
 .end{display:flex;flex-wrap:wrap;gap:28px;justify-content:space-between;align-items:center}
 
+/* Sections filled from content.js */
+.nb{white-space:nowrap}
+.certs li{padding:26px 0;border-bottom:1px solid var(--line)}
+.certs li:first-child{border-top:1px solid var(--line)}
+.certs h3{font-size:clamp(1.35rem,2vw,1.9rem)}
+.certs p{margin-top:8px;color:var(--soft)}
+.areas{margin-top:48px;padding-top:28px;border-top:1px solid var(--line)}
+.areas p{margin-top:10px;color:var(--soft)}
+.prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:40px clamp(28px,5vw,80px);margin-top:clamp(36px,5vw,72px)}
+.prices li{display:flex;flex-direction:column;align-items:flex-start;padding-top:22px;border-top:3px solid var(--acc)}
+.prices p{margin:14px 0;color:var(--soft)}
+.prices .link{margin-top:auto}
+.from strong{display:block;font-size:clamp(2.6rem,5vw,4.6rem);font-stretch:116%;font-weight:750;letter-spacing:-.045em;line-height:1;color:var(--ink)}
+.week-head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px 60px;align-items:end}
+.week-head p{color:var(--soft)}
+/* Each bar is as tall as that day's session is long, and grows as the week scrolls in. */
+.week{list-style:none;padding:0;display:grid;grid-template-columns:repeat(7,1fr);gap:clamp(8px,1.2vw,20px);margin-top:clamp(36px,5vw,64px)}
+.week li{display:flex;flex-direction:column}
+.week i{height:clamp(130px,14vw,210px);margin-bottom:16px;background:linear-gradient(var(--acc),rgb(181 221 44/.12)) 0 100%/100% calc(var(--m)*var(--p,1)*100%) no-repeat}
+.week .rest i{background:linear-gradient(var(--line) 0 0) 0 100%/100% 3px no-repeat}
+.week b{font-size:1.25rem}
+.week span{color:var(--soft);line-height:1.35}
+.day-title{margin-top:clamp(56px,6vw,96px);font-size:clamp(1.6rem,2.6vw,2.4rem)}
+.day{display:grid;grid-template-columns:1fr 1fr;gap:40px clamp(32px,6vw,100px);margin-top:28px}
+.day h4{font-size:1.1rem;color:var(--acc)}
+.day dl{margin-top:12px}
+.day dl div{display:flex;justify-content:space-between;gap:20px;padding:13px 0;border-bottom:1px solid var(--line)}
+.day dt{font-weight:600}
+.day dd{color:var(--soft);font-variant-numeric:tabular-nums}
+.day .meals div{display:grid;grid-template-columns:6.5em 1fr}
+.clip{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(32px,7vw,120px);align-items:center}
+.clip video{display:block;width:auto;height:auto;max-width:min(100%,56vw);max-height:80vh;background:#000}
+.clip p{margin-top:20px;font-size:1.2rem}
+.legal{max-width:760px;padding-bottom:clamp(84px,11vw,176px)}
+.legal h2{font-size:1.6rem;margin:44px 0 12px}
+.legal p+p{margin-top:12px}
+.legal p{max-width:65ch;color:var(--soft)}
+
 @media(max-width:799px){
   body{font-size:16.5px}
   .bar nav,.bar .btn{display:none}
@@ -288,6 +326,12 @@ form .btn{margin-top:18px;justify-self:start}
   .lineup{height:104vw}
   .lineup .c{display:none}
   .lineup .b img{height:94%}
+  .week-head,.day,.clip{grid-template-columns:1fr}
+  .week{grid-template-columns:1fr;gap:0}
+  .week li{display:grid;grid-template-columns:3.2em 1fr auto;gap:0 12px;padding:14px 0 0}
+  .week i{order:4;grid-column:1/-1;height:3px;margin:14px 0 0;background:linear-gradient(var(--acc) 0 0) 0 0/calc(var(--m)*var(--p,1)*100%) 100% no-repeat var(--line)}
+  .week b{font-size:1.05rem}
+  .clip video{max-width:100%;max-height:75vh}
   .rehab{grid-template-columns:1fr;gap:24px}
   .rail li{width:62vw;max-width:270px}
   .rows .wipe,.rows article:nth-child(even) .wipe{margin-inline:calc(var(--gut)*-1);-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
