@@ -34,6 +34,8 @@ export const sections = (c, tag = tagFor(c)) => ({
   areas: () => c.city && `
 <div class="areas" id="areas"><h3>In person in ${esc(c.city)}${tag('areas')}</h3>${c.areas.length ? `<p>Home training in ${esc(new Intl.ListFormat('en-IN').format(c.areas))}.</p>` : ''}<p>Live somewhere else? Train with Pravin online.</p></div>`,
 
+  'contact-location': () => c.city && `<div class="cx-way"><span class="cx-what">Location${tag('areas')}</span><span class="cx-place">${esc(c.city)}</span></div>`,
+
   'business-data': () => c.city && !c.samples.includes('areas') && `<script type="application/ld+json">${JSON.stringify({
     '@context': 'https://schema.org',
     '@type': 'LocalBusiness',

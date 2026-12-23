@@ -49,6 +49,7 @@ export default defineConfig({
         home: resolve('index.html'),
         notFound: resolve('404.html'),
         services: resolve('services-personal-training/index.html'),
+        contactDesign: resolve('contact-design/index.html'),
         privacy: resolve('privacy/index.html'),
         transformations: resolve('transformations-fitness-journey/index.html'),
       },

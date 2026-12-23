@@ -1,0 +1,44 @@
+<section class="cx" id="contact" aria-labelledby="cx-title">
+  <div class="cx-light" aria-hidden="true"></div>
+  <div class="cx-scene" aria-hidden="true"><canvas></canvas></div>
+  <div class="cx-in">
+    <h2 id="cx-title"><span class="cx-line"><span>Let’s make</span></span> <span class="cx-line"><span>something <br>amazing</span></span> <span class="cx-line"><span>together.</span></span></h2>
+
+    <div class="cx-side">
+    <p class="cx-sub">Have an idea? We’d love to hear about it. Let’s start a conversation.</p>
+    <address class="cx-ways">
+      <div class="cx-way"><span class="cx-what">WhatsApp</span><a href="https://wa.me/919175200391" target="_blank" rel="noopener" data-cx-wa>Chat with Pravin</a></div>
+      <div class="cx-way"><span class="cx-what">Phone</span><a href="tel:+919175200391">+91 91752 00391</a></div>
+      <div class="cx-way"><span class="cx-what">Email</span><a class="cx-mail" href="mailto:Pravinelitefitness@gmail.com">Pravinelitefitness<wbr>@gmail.com</a><button type="button" class="cx-copy" data-copy="Pravinelitefitness@gmail.com"><span aria-live="polite">Copy</span></button></div>
+      <!-- #contact-location -->
+    </address>
+    </div>
+
+    <div class="cx-panel">
+      <form id="cx-form" novalidate>
+        <div class="cx-field"><input id="cx-name" name="name" autocomplete="name" placeholder=" " required aria-describedby="cx-name-e"><label for="cx-name">Full name</label><i></i><p class="cx-err" id="cx-name-e" hidden>Add your name so Pravin knows who is writing.</p></div>
+        <div class="cx-pair">
+          <div class="cx-field"><input id="cx-email" name="email" type="email" autocomplete="email" placeholder=" " aria-describedby="cx-email-e"><label for="cx-email">Email address <small>optional</small></label><i></i><p class="cx-err" id="cx-email-e" hidden>Check the email address. It should look like name@example.com.</p></div>
+          <div class="cx-field"><input id="cx-phone" name="phone" type="tel" autocomplete="tel" placeholder=" " aria-describedby="cx-phone-e"><label for="cx-phone">Phone number <small>optional</small></label><i></i><p class="cx-err" id="cx-phone-e" hidden>Check the phone number. It needs at least 10 digits.</p></div>
+        </div>
+        <fieldset class="cx-topics"><legend>Subject</legend>
+          <label><input type="radio" name="subject" value="45-day challenge"><span>45-day challenge</span></label>
+          <label><input type="radio" name="subject" value="90-day challenge"><span>90-day challenge</span></label>
+          <label><input type="radio" name="subject" value="Nutrition plan"><span>Nutrition plan</span></label>
+          <label><input type="radio" name="subject" value="Injury or health condition"><span>Injury or health condition</span></label>
+          <label><input type="radio" name="subject" value="Something else"><span>Something else</span></label>
+        </fieldset>
+        <div class="cx-field"><textarea id="cx-msg" name="message" rows="3" placeholder=" " required aria-describedby="cx-msg-e"></textarea><label for="cx-msg">Your message</label><i></i><p class="cx-err" id="cx-msg-e" hidden>Write a line about what you want to achieve.</p></div>
+        <button class="cx-go" type="submit"><span class="cx-go-text">Start a conversation</span><span class="cx-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19 19 5M8 5h11v11"/></svg><svg viewBox="0 0 24 24"><path d="M5 19 19 5M8 5h11v11"/></svg></span></button>
+        <p class="cx-note">This opens WhatsApp with your message written. Nothing is sent until you press send there.</p>
+      </form>
+      <div class="cx-done" id="cx-done" tabindex="-1" hidden>
+        <h3>Your message is ready, <span data-cx-first></span></h3>
+        <p>Press send in WhatsApp and it goes straight to Pravin.</p>
+        <blockquote data-cx-preview></blockquote>
+        <a class="cx-go" data-cx-again href="https://wa.me/919175200391" target="_blank" rel="noopener"><span class="cx-go-text">Open WhatsApp</span><span class="cx-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19 19 5M8 5h11v11"/></svg><svg viewBox="0 0 24 24"><path d="M5 19 19 5M8 5h11v11"/></svg></span></a>
+        <div class="cx-else"><a data-cx-mail href="mailto:Pravinelitefitness@gmail.com">Send it by email</a><button type="button" data-cx-edit>Edit message</button></div>
+      </div>
+    </div>
+  </div>
+</section>
