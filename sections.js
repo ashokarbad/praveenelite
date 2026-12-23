@@ -10,6 +10,10 @@ const file = (path) => {
 }
 
 export const sections = (c) => ({
+  // Only on the review copy (content.sample): says the details are not real and jumps to each new section.
+  'review-bar': () => c.sample && `
+<nav class="review" aria-label="New sections"><b>Sample details, not real</b><a href="/#qualifications">Certificates</a><a href="/#coaching">Video</a><a href="/#areas">Areas</a><a href="/#sample-week">Sample week</a><a href="/#prices">Prices</a><a href="/#reviews">Reviews</a><a href="/#questions">Questions</a></nav>`,
+
   qualifications: () => c.qualifications.length && `
 <section class="wrap sec split" id="qualifications">
   <h2>Pravin's qualifications</h2>
@@ -21,7 +25,7 @@ export const sections = (c) => ({
   'qualifications-link': () => c.qualifications.length && '<p class="note"><a class="link" href="/#qualifications">See Pravin\'s qualifications</a></p>',
 
   areas: () => c.city && `
-<div class="areas"><h3>In person in ${esc(c.city)}</h3>${c.areas.length ? `<p>Home training in ${esc(new Intl.ListFormat('en-IN').format(c.areas))}.</p>` : ''}<p>Live somewhere else? Train with Pravin online.</p></div>`,
+<div class="areas" id="areas"><h3>In person in ${esc(c.city)}</h3>${c.areas.length ? `<p>Home training in ${esc(new Intl.ListFormat('en-IN').format(c.areas))}.</p>` : ''}<p>Live somewhere else? Train with Pravin online.</p></div>`,
 
   'business-data': () => c.city && `<script type="application/ld+json">${JSON.stringify({
     '@context': 'https://schema.org',
@@ -43,7 +47,7 @@ export const sections = (c) => ({
   </ul>
 </section>`,
 
-  reviews: () => c.googleReviews && `<div class="also"><p>Read what clients have written on Google.</p><a class="link" href="${esc(c.googleReviews)}" target="_blank" rel="noopener">See Google reviews</a></div>`,
+  reviews: () => c.googleReviews && `<div class="also" id="reviews"><p>Read what clients have written on Google.</p><a class="link" href="${esc(c.googleReviews)}" target="_blank" rel="noopener">See Google reviews</a></div>`,
 
   'sample-week': () => {
     if (!c.sampleWeek) return ''
