@@ -295,7 +295,7 @@ blockquote{margin-top:24px;font-size:clamp(1.12rem,1.5vw,1.35rem);line-height:1.
 .day .meals div{display:grid;grid-template-columns:6.5em 1fr}
 .clip{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(32px,7vw,120px);align-items:center}
 .reel{padding:12px}
-.clip video{display:block;width:auto;height:auto;max-width:min(100%,56vw);max-height:80vh;border-radius:18px;background:#000}
+.clip video{display:block;width:auto;height:auto;max-width:min(100%,44vw);max-height:80vh;border-radius:18px;background:#000}
 .clip p{margin-top:20px;font-size:1.2rem}
 #areas,#reviews,#questions{scroll-margin-top:110px}
 .legal{max-width:760px;padding-bottom:clamp(84px,11vw,176px)}
