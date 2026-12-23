@@ -1,11 +1,8 @@
 import { defineConfig } from 'vite'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { pathToFileURL } from 'node:url'
-import { sections } from './sections.js'
-
-const { default: content } = await import(pathToFileURL(resolve(process.env.CONTENT || 'content.js')).href)
-const slots = sections(content)
+import content from './content.js'
+import { realOnly, sections } from './sections.js'
 
 // Replaces <!-- @name --> with partials/name.html, so the header and footer live in one place,
 // and <!-- #name --> with that section from sections.js, or with nothing when content.js has no details for it.
@@ -25,6 +22,9 @@ const partials = () => ({
 
 // '/' on the real domain, '/praveenelite/' on the GitHub Pages preview. The deploy workflow sets it.
 const base = process.env.BASE_PATH || '/'
+
+// Sample details show on the preview and in npm run dev, never in a build for the real domain.
+const slots = sections(base === '/' && process.argv.includes('build') ? realOnly(content) : content)
 
 // Vite adds the base to images, styles and scripts, but not to links between pages.
 // Any address other than the real domain's is a preview, so it is also kept out of search results.

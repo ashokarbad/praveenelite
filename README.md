@@ -8,8 +8,8 @@ A redesign of pravinelitefit.com. The live site is not touched by anything here.
 
 - `index.html`, `services-personal-training/`, `transformations-fitness-journey/`: the pages, at the same addresses as the live site
 - `partials/`: shared header and footer
-- `content.js`: qualifications, city and areas, prices, Google reviews link, sample week, coaching video, extra questions and the visitor-count code. Empty ones are left out of the site. `sections.js` turns them into HTML
-- `preview/content.js`: made-up sample details for the review copy at `/preview/`, which nothing links to and search engines are asked to skip. Before launch, remove its step from the workflow, and delete `preview/` and `public/sample/`
+- `content.js`: qualifications, city and areas, prices, Google reviews, sample week, coaching video, extra questions and the visitor-count code. Names listed in its `samples` hold made-up details: they carry a "Sample" tag on the preview and are left out of builds for the real domain, including a plain `npm run build`. `sections.js` turns it all into HTML
+- `public/sample/`: placeholder certificate and video. Delete once the real ones are in
 - `privacy/`: update it if the web host, the form or the tracking changes
 - `src/barbell.js`: the 3D barbell and its scroll keyframes (`K`)
 - `src/main.js`: menu, form and WhatsApp links. Change the number at the top, and in the plain links in `partials/` and the pages

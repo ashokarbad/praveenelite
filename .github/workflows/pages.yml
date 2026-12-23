@@ -33,10 +33,6 @@ jobs:
         env:
           # "/praveenelite" on github.io, empty on a custom domain
           BASE_PATH: ${{ steps.pages.outputs.base_path }}/
-      # Review copy with sample details, at /preview/. Not linked from the site. Remove this step to take it down.
-      - run: npm run build:review
-        env:
-          BASE_PATH: ${{ steps.pages.outputs.base_path }}/preview/
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
