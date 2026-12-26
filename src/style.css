@@ -57,6 +57,8 @@ ul{list-style:none;padding:0}
 .stage{display:none}
 .pin{padding:120px var(--gut) 60px;display:grid;gap:32px;align-items:center;max-width:1560px;margin-inline:auto}
 .hero h1{max-width:8.5ch}
+.hero-head{position:relative}
+.hero-head p{margin-bottom:12px;color:var(--acc);font-size:clamp(1.05rem,1.45vw,1.4rem);font-weight:600;line-height:1.3}
 .still{width:auto;max-height:70vh;margin-inline:auto;object-fit:contain}
 .hero-foot p{font-size:1.2rem;max-width:32ch}
 .acts{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;margin-top:24px}
@@ -79,7 +81,9 @@ ul{list-style:none;padding:0}
 .d3 .finish{height:150vh}
 .d3 .pin{position:sticky;top:0;height:100vh;height:100svh;padding-block:104px 44px;grid-template-rows:1fr}
 .d3 .hero .pin{grid-template-rows:1fr auto;align-items:end}
-.d3 .hero h1{align-self:center}
+.d3 .hero-head{align-self:center}
+/* Above the headline without moving it. */
+@media(min-width:800px) and (min-aspect-ratio:9/10){.d3 .hero-head p{position:absolute;bottom:100%;margin-bottom:18px;white-space:nowrap}}
 .d3 .finish .pin{align-items:end;padding-bottom:9vh}
 
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -330,7 +334,7 @@ blockquote{margin-top:24px;font-size:clamp(1.12rem,1.5vw,1.35rem);line-height:1.
   .d3 .stage canvas{background:radial-gradient(90% 40% at 50% 42%,var(--chalk-hi),transparent)}
   .d3 .pin{padding-block:84px 88px;align-items:end}
   .d3 .hero .pin{padding-bottom:32px}
-  .d3 .hero h1{align-self:start}
+  .d3 .hero-head{align-self:start}
   .hero-foot p{font-size:1.08rem}
   .hero .acts{margin-top:16px}
   .copy>p{font-size:1.05rem;margin-top:10px}
@@ -382,7 +386,7 @@ blockquote{margin-top:24px;font-size:clamp(1.12rem,1.5vw,1.35rem);line-height:1.
 }
 @media(max-aspect-ratio:9/10){
   .d3 .pin{align-items:end}
-  .d3 .hero h1{align-self:start}
+  .d3 .hero-head{align-self:start}
 }
 @media(max-width:380px){.hero .acts{column-gap:20px}.hero .btn{padding-inline:18px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
