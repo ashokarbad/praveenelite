@@ -90,7 +90,7 @@ ul{list-style:none;padding:0}
 .lit{--light:560px;--dots:400px;--x:84%;--y:50%;position:relative;isolation:isolate;background:radial-gradient(56% 48% at 90% 50%,#212a2e,transparent),radial-gradient(40% 30% at 2% 66%,#161d12,transparent),#0b0e10}
 .lit:nth-of-type(even){--x:14%;background:radial-gradient(56% 48% at 8% 50%,#1f282c,transparent),radial-gradient(40% 30% at 98% 66%,#161d12,transparent),#0b0e10}
 main:not(:has(.load)){background:#0b0e10}
-.lit:has(>.end,>.top){--light:320px;--dots:280px}
+.lit:has(>.top){--light:320px;--dots:280px}
 .lit::before,.lit::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
 .lit::before{background:radial-gradient(var(--light) var(--light) at var(--x) var(--y),rgb(181 221 44/.1),transparent 70%)}
 /* A lattice of dots that only shows where the light falls. */
@@ -258,7 +258,6 @@ blockquote{margin-top:24px;font-size:clamp(1.12rem,1.5vw,1.35rem);line-height:1.
 .mo .lineup .c{transform:translateX(calc((var(--p,.4) - .3)*16%))}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(32px,4vw,68px) clamp(16px,2.4vw,40px);margin-top:48px}
 .sec>h2+p{margin-top:16px;color:var(--soft)}
-.end{display:flex;flex-wrap:wrap;gap:28px;justify-content:space-between;align-items:center}
 
 /* Sections filled from content.js */
 .nb{white-space:nowrap}
@@ -319,7 +318,7 @@ blockquote{margin-top:24px;font-size:clamp(1.12rem,1.5vw,1.35rem);line-height:1.
   #qualifications h2{font-size:min(8.2vw,4.4rem)}
   .top h1{font-size:min(9.3vw,5rem)}
   .glass{border-radius:24px}
-  .prices .go,.rows .go,.end .go{width:100%}
+  .prices .go,.rows .go{width:100%}
   .meet{grid-template-columns:minmax(0,1fr);gap:0;margin-top:0}
   .meet>div{order:-1;padding:30px 24px 26px}
   .lit .meet h2{font-size:min(12.6vw,5rem)}

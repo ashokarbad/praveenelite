@@ -17,6 +17,10 @@ for (const a of document.querySelectorAll('[data-wa]')) {
 for (const a of document.querySelectorAll('.bar nav a, .sheet a'))
   if (!a.hash && a.pathname === location.pathname) a.setAttribute('aria-current', 'page')
 
+// Pages with their own contact section use it, instead of jumping to the home page's.
+if (document.getElementById('contact'))
+  for (const a of document.querySelectorAll('.bar nav a, .sheet a')) if (a.hash === '#contact') a.href = '#contact'
+
 const menu = document.querySelector('.menu')
 const sheet = document.getElementById('sheet')
 const setMenu = (open) => {
